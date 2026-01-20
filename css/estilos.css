@@ -1,0 +1,471 @@
+/* Defino la fuente llamada mi_fuente que estará en la ubicación de fuentes. Se ha descargado de Google Fonts como se mencionaba en la teoría. */
+@font-face {
+    font-family: 'mi_fuente';
+    src: url('../fuentes/RobotoFlex.ttf');
+}
+
+:root {
+    /*Paleta de colores*/
+    --color-primario: #a41818;   /* Rojo-Marrón Mahou */
+    --color-secundario: #f77f00; 
+    --color-de-fondo: #fdf0d5;      
+    --color-texto: #333333;
+    /* Variables para los botones (punto 1.2.1 de la tarea 1). */
+    --boton-texto-por-defecto: #ffffff;
+    --boton-de-fondo-por-defecto: #491600;  /* Marrón oscuro por defecto. */
+    --boton-texto-hover: #ffffff;
+    --boton-de-fondo-hover:  #a41818;  /* Rojo-Marrón al pasar el ratón. */
+}
+
+/* Elemento universal para todos los elementos de la página. */
+* {
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+}
+
+body {
+    /* Fuente por defecto.*/
+    font-family: Arial, sans-serif; 
+
+    background-color: var(--color-de-fondo);
+    color: var(--color-texto);
+}
+
+/*1.1. Apartado Cabecera.*/
+.cabecera {
+    padding: 10px 40px;
+    height: 100px;
+
+    border-bottom: 4px solid var(--color-primario);
+    background-color: #fff;
+
+    /*Uso de grid. Se centra verticalmente.*/
+    display: grid;
+    /*Se define dos columnas.*/
+    grid-template-columns: auto 1fr;
+    /*Se define 2 filas de igual altura.*/
+    grid-template-rows: 1fr 1fr;
+    /*se definen las celdas.*/
+    grid-template-areas: 
+        "area_logo area_login"
+        "area_logo area_navegacion";
+
+    /*Se define la separación.*/
+    gap: 0 30px;
+    /*Se centra verticalmente.*/
+    align-items: center;
+}
+/*Estilo del logo y título del restaurante.*/
+.logo {
+    /*Ubicación en la celda del grid.*/
+    grid-area: area_logo;
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+/*Ajusto la imagen del logo del restaurante*/
+.logo img {
+    height: 80px;
+    width: auto;
+
+    object-fit: contain;
+}
+
+.logo h1 {
+    margin: 0;
+    margin-right: 20px;
+
+    font-family: 'Lobster', cursive, sans-serif;
+    font-size: 1.5rem;
+
+    color: var(--color-primario);
+}
+
+/*Navegación de la cabecera.*/
+.navegacion {
+    /*Ubicación en la celda del grid.*/
+    grid-area: area_navegacion;
+
+    display: flex;
+    gap: 30px;
+
+    justify-content: center;
+    align-items: center;
+}
+.navegacion a {
+    /*Se quita el subrayado.*/
+    text-decoration: none;
+
+    font-weight: bold;
+    font-size: 1rem;
+
+    color: var(--color-texto);
+    transition: color 0.3s;
+}
+.navegacion a:hover {
+    color: var(--color-primario);
+}
+.login {
+    /*Ubicación en la celda del grid.*/
+    grid-area: area_login;
+
+    padding-bottom: 5px;
+
+    font-weight: bold;
+    text-align: right;
+    align-self: end;
+
+    color: var(--color-secundario);
+}
+
+/* 1.2. Apartado de contenido principal.*/
+.contenido_principal {
+    padding: 40px;
+    margin: 0 auto;
+
+    max-width: 1400px;
+}
+/* Se agrega el estilo para los títulos h2 de sombreado.*/
+.titulo_sombreado {
+    margin-bottom: 40px;
+    text-align: center;
+
+    font-size: 3rem;
+    font-family: 'mi_fuente', sans-serif;
+    
+    color: var(--color-primario);
+    /* Se incluye sombra al texto.*/
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+}
+/* 1.2.1. Apartado de zonas de comidas.*/
+.tarjetas {
+    display: flex;
+    gap: 20px;
+    justify-content: space-between;
+}
+/* Estilo para cada una de las tarjetas de forma individual.*/
+.tarjeta{
+    flex: 1;
+    padding-bottom: 20px;
+
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    overflow: hidden;
+    text-align: center;
+
+    background-color: #fff;
+}
+/* Estilo de las imágenes dentro de las tarjetas.*/
+.tarjeta img {
+    display: block;
+
+    width: 100%;
+    height: 200px;
+    /*Se incluye para que la imagen cubra completamente el área asignada sin distorsionarse.*/
+    object-fit: cover;
+}
+/* Estilo para los títulos dentro de las tarjetas con la letra importada de internet.*/
+.tarjeta h3 {
+    margin: 15px 0;
+
+    font-family: 'Lobster', cursive, sans-serif;
+
+    color: var(--color-secundario);
+}
+/* Estilo para el texto dentro de las tarjetas usando la fuente local descargada.*/
+.tarjeta p {
+    padding: 0 15px;
+    margin-bottom: 20px;
+    
+    font-family: 'mi_fuente', sans-serif;
+    line-height: 1.4;
+}
+
+/*Se incluye el enlace con forma de botón.*/
+.boton_tarjeta {
+    display: inline-block;
+    padding: 10px 25px;
+
+
+    text-decoration: none;
+    border-radius: 20px;
+
+    font-weight: bold;
+
+    /* Estilos por defecto del botón definidos arriba en el CSS.*/
+    background-color: var(--boton-de-fondo-por-defecto);
+    color: var(--boton-texto-por-defecto);
+    border: 2px solid var(--boton-de-fondo-por-defecto);
+}
+.boton_tarjeta:hover {
+    /* Estilos al pasar el ratón por encima del botón definidos arriba en el CSS.*/
+    background-color: var(--boton-de-fondo-hover);
+    color: var(--boton-texto-hover);
+    border-color: var(--boton-de-fondo-hover);
+}
+/*Se utilizan pseudoclases para colores alternos*/
+/*Tarjetas 1 y 4. Se selecciona la primera hija y la última de los elementos tarjetas.*/
+.tarjeta:first-child,
+.tarjeta:last-child {
+    background-color: #ffcc99; 
+}
+/*Tarjetas 2 y 3, las del centro, se selecciona de forma explicita.*/
+.tarjeta:nth-child(2),
+.tarjeta:nth-child(3) {
+    background-color: #f6ba9f8a;
+}
+
+/* 1.2.2. Zona contacto.*/
+#zona_contacto {
+    margin-top: 60px;
+}
+
+/* Se usa grid para distribuir texto, mapa e información en columnas.*/
+.grid_contacto {
+    display: grid;
+    gap: 30px;
+
+    /* Se crea dos columnas de igual tamaño.*/
+    grid-template-columns: 1fr 1fr;
+
+    /* Se define las áreas del grid para texto, mapa e información eligiendo la forma 1.*/
+    grid-template-areas: 
+        "area_texto area_mapa"
+        "area_informacion area_mapa";
+    /* Se hace que la fila del texto pueda ajustarse de forma automatica y que la de información también.*/
+    grid-template-rows: auto auto;
+}
+/* Se especifica la zona de texto.*/
+.descripcion_restaurante {
+    /* Ubicación en la celda del grid.*/
+    grid-area: area_texto;
+
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+
+    background-color: #fff;
+
+    /*Propiedades para las columnas de la descripción separadas por una barra.*/
+    column-count: 3;
+    column-gap: 20px;
+    /*Barra que separa las columnas.*/
+    column-rule: 1px solid var(--color-secundario);
+
+    text-align: justify;
+}
+
+/* Se especifica la zona de la información distribuida usando flex.*/
+.informacion {
+    /* Ubicación en la celda del grid.*/
+    grid-area: area_informacion;
+
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+}
+/* Estilo para cada una de las tarjetas de información.*/
+.tarjeta_info {
+    display: flex;
+    flex-direction: column;
+    
+    flex: 1;
+    padding: 15px;
+    
+    align-items: center;
+    text-align: center;
+    border-radius: 8px;
+    border-left: 5px solid var(--color-primario);
+
+    background-color: #fff;
+}
+.tarjeta_info img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+
+    margin-bottom: 5px;
+}
+.tarjeta_info h4 {
+    margin: 5px 0;
+
+    font-size: 1.1rem;
+    /* Para que aparezca todo el texto en mayusculas.*/
+    text-transform: uppercase;
+    border-bottom: 1px solid #ccc;
+}
+/*Se especifica el teléfono principal destacado.*/
+#telefono_princi {
+    font-weight: bold;
+    font-size: 1.1rem;
+
+    color: var(--color-primario);
+}
+/* Se especifica la zona del mapa.*/
+.mapa {
+    /* Ubicación en la celda del grid.*/
+    grid-area: area_mapa;
+
+    height: 100%; 
+}
+.mapa img {
+    width: 100%;
+    height: 100%;
+    min-height: 300px;
+    max-height: 400px;
+    /* Con esto cubre todo el área sin deformarse */
+    object-fit: cover;
+
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+/* 1.3. Apartado pie de página con flex para la distribución.*/
+.pie_pagina {
+    /*Se usa flex para distribuir los tres bloques.*/
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-top: 60px;
+    padding: 30px 40px;
+
+    text-align: center;
+    font-size: 0.9rem;
+
+    background-color: var(--color-primario);
+    color: #fff;
+}
+.pie_logo h3 {
+    font-family: 'Lobster', cursive;
+    color: var(--color-secundario);
+}
+.redes_sociales {
+    display: flex;
+    gap: 15px;
+}
+.redes_sociales img {
+    width: 40px;
+    height: 40px;
+    padding: 5px; 
+}
+.copyright {
+    text-align: right;
+}
+
+/* Ejercicio 2. Diseño responsivo.*/
+
+/*Se oculta el icono de hamburguesa en la versión de escritorio.*/
+.menu_hamburguesa {
+    display: none;
+}
+
+/*Se usa media query para dispositivos con menos de 620px.*/
+@media screen and (max-width: 620px) {
+    /*Apartado 2.1. Cabecera.*/
+    .cabecera {
+        /*Se cambia a flex para la versión móvil.*/
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+
+        height: auto;
+        padding: 10px 20px;
+    }
+
+    /* Se muestra el icono de menu estilo hamburguesa.*/
+    .menu_hamburguesa {
+        display: block;
+    }
+    .menu_hamburguesa img {
+        width: 40px;
+        height: auto;
+    }
+
+    /*Se adapta el logo quitando grid del ejercicio 1 de escritorio.*/
+    .logo {
+        width: auto;
+        /* Me aseguro que se vaya para la derecha.*/
+        justify-content: flex-end;
+    }
+    .logo h1 {
+        /* Se reduce el tamaño del texto del logo en la versión móvil.*/
+        font-size: 1.2rem;
+    }
+    /* Se oculta la navegación y el login en la versión móvil.*/
+    .navegacion,
+    .login {
+        display: none;  
+    }
+
+    /* Apartado 2.2. Contenido principal.*/
+    .tarjetas {
+        /* Se cambia a flex vertical para la versión móvil.*/
+        flex-direction: column;
+        align-items: center;
+    }
+    /*Se incluye usando pseudoclases para que aparezcan solo las tarjetas 2 y 4.*/
+    .tarjeta:nth-child(odd) {
+        display: none;
+    }
+    .tarjeta:nth-child(even) {
+        display: block;
+        margin-bottom: 20px;
+        width: 100%;
+    }
+
+    /* Apartado 2.2.2. Zona de contacto.*/
+    /*Se distribuyen verticalmente los elementos y desaparece la zona de mapa.*/
+    .mapa {
+        display: none;
+    }
+
+    /*Se pasa a una sola columna*/
+    .grid_contacto {
+        grid-template-areas: 
+            "area_texto"
+            "area_informacion";
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto; 
+        
+        gap: 30px;
+    }
+    /*Se cambia a flex vertical para la versión móvil.*/
+    .informacion {
+        flex-direction: column;
+    }
+
+    /*Apartado 2.3. Pie de página.*/
+    /* Desaparecen los elementos de la zona del logo y la zona del copyright.*/
+    .pie_logo,
+    .copyright {
+        display: none;
+    }
+
+    /*Se centra el pie de página en la versión móvil.*/
+    .pie_pagina {
+        padding: 20px;
+        justify-content: center;
+    }
+    /*Se cambia la distribución de la zona de redes sociales con grid, de forma centrada horizontal y verticalmente.*/
+    .redes_sociales {
+        display: grid;
+        /*Se incluyen dos columnas que sean iguales*/
+        grid-template-columns: 1fr 1fr;
+        /*Espacio entre los iconos*/
+        gap: 20px;
+
+        /* Se centran los iconos dentro del grid.*/
+        justify-items: center; 
+        align-items: center;
+    }
+    /*Se ponen los iconos de las redes sociales con forma redondeadas.*/
+    .redes_sociales img {
+        border-radius: 50%;
+        border: 1px solid #5f1f04ac;
+    }
+}

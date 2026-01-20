@@ -1,0 +1,69 @@
+/*Se definen las variables identificas*/
+$colorFondo: #dcdcdc;
+$colorPrincipal:#2c3e50;
+$textoBase: "Cabin", sans-serif;
+$paddingBase: 10px 20px;
+
+/*Se crea un mixin para poder devolver un bloque de codigo que se pueda reutilizar en otros lugares.*/
+@mixin estiloH2($grosorBorde: 1px, $radioBorde: 5px){
+    background-color: $colorFondo;
+    border: $grosorBorde solid $colorPrincipal;
+    border-radius: $radioBorde;
+    color: $colorPrincipal;
+    padding: $paddingBase;
+    text-align: center;
+}
+
+body{
+    font-family: $textoBase;
+    margin: 0;
+}
+
+/*se usa en el header el mixin estiloH2()*/
+header {
+    h2 {
+        @include estiloH2();
+    }
+}
+
+nav{
+    background-color: #a9cff4;
+    height: 100vh;
+    width: 200px;
+    ul {
+        li {
+            a {
+                display: block;
+                color: $colorPrincipal;
+                color: $colorFondo;
+                padding: 12px 20px;
+                text-decoration: none;
+            }
+
+            a:hover {
+                background-color: $colorFondo;
+                color: $colorPrincipal;
+            }
+        }
+    }
+}
+main{
+    margin: 10px;
+    /*Se usa el mixin pero cambiando los valores por 2px y 10px*/
+    h2 {
+        @include estiloH2(2px, 10px);
+        /*Se añade a parte la propiedad que no esta en el mixin pero si aquí en el main.*/
+        width: 50%;
+    }
+    
+    section {
+        background-color: $colorPrincipal;
+        font-family: $textoBase;
+    }
+}
+
+footer {
+    h2 {
+        @include estiloH2();
+    }
+}

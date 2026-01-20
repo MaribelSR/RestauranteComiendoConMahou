@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" >
+    <!--Enlace a la fuente externa Lobster desde Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lobster&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="css/estilos.css" >
+    <title>Restaurante Comiendo con Mahou - Restaurante Pet Friendly</title>
+  </head>
+  <body>
+    <header class="cabecera">
+      <div class="menu_hamburguesa">
+        <img src="img/menu_hamburguesa.png" alt="Icono de menú hamburguesa" >
+      </div>
+      <div class="logo">
+        <img src="img/logo.png" alt="Logo del restaurante Comiendo con Mahou" >
+        <h1>Restaurante Comiendo con Mahou</h1>
+      </div>
+      <nav class="navegacion">
+        <a href="#">Inicio</a>
+        <a href="#">Menú</a>
+        <a href="#">Mascotas</a>
+        <a href="#">Reservas</a>
+      </nav>
+      <div class="login">
+        <span>Login</span>
+      </div>
+    </header>
+
+    <main class="contenido_principal">
+      <section id="zona_comida">
+        <h2 class="titulo_sombreado">Comidas</h2>
+        <div class="tarjetas">
+          <article class="tarjeta">
+            <img src="img/hamburguesa.jpg" alt="Hamburguesa Mahou" >
+            <h3>Hamburguesa Mahou</h3>
+            <p>
+              Deliciosa hamburguesa 100% vacuno con salsa especial de la casa.
+            </p>
+            <a href="#" class="boton_tarjeta">Ver plato</a>
+          </article>
+          <article class="tarjeta">
+            <img src="img/atun-mejillon.jpg" alt="Atún con mejillón" >
+            <h3>Plato gatuno: Atún con mejillón</h3>
+            <p>
+              Exquisito plato para tu acompañante gatuno con atún fresco y
+              mejillones sin cereales ni aditivos.
+            </p>
+            <a href="#" class="boton_tarjeta">Ver plato</a>
+          </article>
+          <article class="tarjeta">
+            <img
+              src="img/comida-casera-perros-pollo.jpg"
+              alt="Pollo con verduras"
+            >
+            <h3>Plato perruno: Pollo con verduras</h3>
+            <p>
+              Sabroso plato para tu amigo perruno con pollo fresco, guisantes y
+              zanahorias de la huerta, sin cereales ni aditivos.
+            </p>
+            <a href="#" class="boton_tarjeta">Ver plato</a>
+          </article>
+          <article class="tarjeta">
+            <img src="img/croquetas.jpg" alt="Croquetas de puchero" >
+            <h3>Croquetas de puchero</h3>
+            <p>
+              Croquetas caseras de puchero como las de la abuela, con un toque
+              especial.
+            </p>
+            <a href="#" class="boton_tarjeta">Ver plato</a>
+          </article>
+        </div>
+      </section>
+
+      <section id="zona_contacto">
+        <h2 class="titulo_sombreado">Contacto</h2>
+        <div class="grid_contacto">
+          <!-- A la descripción del restaurante lo he cambiado de articulo como lo tenía a div porque al validarlo
+             me estaba dando problema por no contar con un título. Lo dejo como div pensando que sería lo más correcto.-->
+          <div class="descripcion_restaurante">
+            <p>
+              "<strong>Comiendo con Mahou</strong>" nace ante la idea de ser un
+              restaurante familiar. Tan familiar, que incluso incluye a los
+              miembros de cuatro patas. Nuestra inspiración vino de Mahou,
+              nuestra gata carey, que siempre nos acompañaba mientras comíamos.
+              Así que decidimos crear un espacio donde nadie se quede fuera. Se
+              ofrece gastronomía de alta calidad para humanos y un menú revisado
+              para mascotas. ¡Ven a disfrutar sin dejar a tu mejor amigo/a en
+              casa!
+            </p>
+          </div>
+
+          <div class="informacion">
+            <div class="tarjeta_info">
+              <img src="img/telefono.png" alt="Icono de teléfono" >
+              <h4>TELÉFONOS</h4>
+              <p id="telefono_princi">954168585</p>
+              <p>Whatsapp: 600525256</p>
+            </div>
+            <div class="tarjeta_info">
+              <img src="img/email.png" alt="Icono de email" >
+              <h4>EMAILS</h4>
+              <p>reserva@comiendoconmahou.com</p>
+              <p>infocontacto@comiendoconmahou.com</p>
+            </div>
+          </div>
+
+          <div class="mapa">
+            <img src="img/mapa.png" alt="Mapa de ubicación del restaurante" >
+          </div>
+        </div>
+      </section>
+      <footer class="pie_pagina">
+        <div class="pie_logo">
+          <h3>Restaurante Comiendo con Mahou</h3>
+        </div>
+        <div class="redes_sociales">
+          <!-- Enlaces a las redes sociales con los iconos correspondientes. Se abren en una nueva pestaña para no perder la página actual uso target="_blank" para ello. 
+         Incluyo rel="noopener noreferrer" como seguridad para que vaya sin referecia de la anterior.-->
+          <a
+            href="https://www.facebook.com/?locale=es_ES"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><img src="img/facebook.png" alt="Icono de Facebook"
+          ></a>
+          <a
+            href="https://x.com/?lang=es"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><img src="img/x.png" alt="Icono de X(antiguo twitter)"
+          ></a>
+          <a
+            href="https://www.instagram.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><img src="img/instagram.png" alt="Icono de Instagram"
+          ></a>
+          <a
+            href="https://www.just-eat.es/ "
+            target="_blank"
+            rel="noopener noreferrer"
+            ><img src="img/justeat.png" alt="Icono de Just Eat"
+          ></a>
+        </div>
+        <div class="copyright">
+          <p>&copy; Copyright DIW</p>
+          <p>Design: M.I.S.R</p>
+        </div>
+      </footer>
+    </main>
+  </body>
+</html>
